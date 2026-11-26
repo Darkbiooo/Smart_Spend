@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation'
 import BudgetItem from '../../budgets/_components/BudgetItem';
 import AddExpense from '../_components/AddExpense';
 import ExpenseListTable from '../_components/ExpenseListTable';
-import { Trash } from 'lucide-react';
+import { Pen, PenBox, Trash } from 'lucide-react';
 import { toast } from 'sonner';
 import {
     AlertDialog,
@@ -21,6 +21,8 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { Button } from '@/components/ui/button';
+import EditBudget from '../_components/EditBudget';
 
 function ExpensesScreen({ params }) {
     const resolvedParams = use(params);
@@ -83,9 +85,11 @@ function ExpensesScreen({ params }) {
     return (
         <div className='p-10'>
             <h2 className='text-2xl font-bold flex justify-between'>My Expenses
+                <div className='flex gap-2 items-center'>
+                <EditBudget budgetInfo={budgetInfo} refreshData={() => getBudgetInfo()} />
                 <AlertDialog>
                     <AlertDialogTrigger asChild>
-                        <button className="flex gap-2 items-center bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-2 rounded-lg cursor-pointer transition-colors"> <Trash className="w-4 h-4" /> Delete</button>
+                        <Button className="bg-red-500 hover:bg-red-600 transition-colors"> <Trash/> Delete</Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                         <AlertDialogHeader>
@@ -100,6 +104,8 @@ function ExpensesScreen({ params }) {
                         </AlertDialogFooter>
                     </AlertDialogContent>
                 </AlertDialog>
+                </div>
+               
             </h2>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-5 mt-6'>
                 {budgetInfo ? (
