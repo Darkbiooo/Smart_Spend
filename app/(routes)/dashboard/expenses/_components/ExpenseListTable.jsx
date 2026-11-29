@@ -4,7 +4,7 @@ import { Expenses } from '@/utils/schema';
 import { eq } from 'drizzle-orm';
 import { Trash } from 'lucide-react'
 import React from 'react'
-import { toast } from '@/components/ui/toast';
+import { toast } from 'sonner';
 
 function ExpenseListTable({ expensesList, refreshData }) {
 
@@ -14,24 +14,15 @@ function ExpenseListTable({ expensesList, refreshData }) {
                 .where(eq(Expenses.id, expense.id))
                 .returning();
             if (result) {
-                showToast("Expense Deleted Successfully", "success");
+                toast.success("Expense Deleted Successfully");
                 refreshData && refreshData();
             }
         } catch (error) {
             console.error("Error deleting expense:", error);
-            showToast("Failed to delete expense", "error");
+            toast.error("Failed to delete expense");
         }
     }
-    
-    const showToast = (title, type = "info") => {
-        if (typeof toast === "function") {
-            toast(title);
-        } else if (toast?.add) {
-            toast.add({ title, type });
-        } else {
-            console.log(title);
-        }
-    };
+
     return (
         <div className='mt-3'>
             <div className='grid grid-cols-4 bg-slate-200 p-2 font-semibold'>

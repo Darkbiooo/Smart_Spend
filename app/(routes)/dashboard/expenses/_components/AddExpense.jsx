@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useUser } from '@clerk/nextjs';
 import { db } from '@/utils/dbConfig';
 import { Expenses } from '@/utils/schema';
-import { toast } from '@/components/ui/toast';
+import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 
 function AddExpense({ budgetId, refreshData }) {
@@ -13,16 +13,6 @@ function AddExpense({ budgetId, refreshData }) {
     const [name, setName] = useState('');
     const [amount, setAmount] = useState('');
     const [loading, setLoading] = useState(false);
-
-    const showToast = (title, type = "info") => {
-        if (typeof toast === "function") {
-            toast(title);
-        } else if (toast?.add) {
-            toast.add({ title, type });
-        } else {
-            console.log(title);
-        }
-    };
 
     const addNewExpenses = async () => {
         setLoading(true);
@@ -34,16 +24,15 @@ function AddExpense({ budgetId, refreshData }) {
                 createdAt: new Date().toISOString(),
             }).returning({ insertedId: Expenses.id });
 
-            console.log(result);
             if (result) {
-                showToast("Expense Added Successfully", "success");
+                toast.success("Expense Added Successfully");
                 setName('');
                 setAmount('');
                 refreshData && refreshData();
             }
         } catch (error) {
             console.error("Error adding expense:", error);
-            showToast("Failed to add expense", "error");
+            toast.error("Failed to add expense");
         } finally {
             setLoading(false);
         }
@@ -80,4 +69,4 @@ function AddExpense({ budgetId, refreshData }) {
     )
 }
 
-export default AddExpense
+export default AddExpense

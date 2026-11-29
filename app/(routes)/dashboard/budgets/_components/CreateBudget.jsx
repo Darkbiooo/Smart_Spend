@@ -14,7 +14,7 @@ import EmojiPicker from 'emoji-picker-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useUser } from '@clerk/nextjs'
-import { toast } from '@/components/ui/toast'
+import { toast } from 'sonner'
 import { createBudget } from '@/utils/actions'
 
 
@@ -26,20 +26,10 @@ function CreateBudget({ refreshData }) {
   const [loading, setLoading] = useState(false);
   const { user } = useUser();
 
-  const showToast = (title, type = "info") => {
-    if (typeof toast === "function") {
-      toast(title);
-    } else if (toast?.add) {
-      toast.add({ title, type });
-    } else {
-      console.log(title);
-    }
-  };
-
   const onCreateBudget = async () => {
     const userEmail = user?.primaryEmailAddress?.emailAddress;
     if (!userEmail) {
-      showToast("User email not found. Please log in.", "error");
+      toast.error("User email not found. Please log in.");
       return;
     }
 
@@ -53,18 +43,18 @@ function CreateBudget({ refreshData }) {
       });
 
       if (result?.success) {
-        showToast("New Budget Created!!", "success");
+        toast.success("New Budget Created!!");
         setName("");
         setAmount("");
         if (refreshData) {
           refreshData();
         }
       } else {
-        showToast(result?.error || "Failed to create budget", "error");
+        toast.error(result?.error || "Failed to create budget");
       }
     } catch (error) {
       console.error("Error creating budget:", error);
-      showToast("Failed to create budget", "error");
+      toast.error("Failed to create budget");
     } finally {
       setLoading(false);
     }
