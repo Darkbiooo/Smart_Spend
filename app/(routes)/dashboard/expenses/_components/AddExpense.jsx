@@ -8,7 +8,7 @@ import { Expenses } from '@/utils/schema';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 
-function AddExpense({ budgetId, refreshData }) {
+function AddExpense({ budgetId, budgetInfo, refreshData }) {
     const { user } = useUser();
     const [name, setName] = useState('');
     const [amount, setAmount] = useState('');
@@ -16,10 +16,14 @@ function AddExpense({ budgetId, refreshData }) {
     const [loading, setLoading] = useState(false);
 
     const addNewExpenses = async () => {
+        if (!name.trim() || Number(amount) <= 0) {
+            toast.error("Please enter a valid expense name and positive amount");
+            return;
+        }
         setLoading(true);
         try {
             const result = await db.insert(Expenses).values({
-                name: name,
+                name: name.trim(),
                 amount: amount,
                 budgetId: Number(budgetId),
                 paymentMethod: paymentMethod,
@@ -28,6 +32,16 @@ function AddExpense({ budgetId, refreshData }) {
 
             if (result) {
                 toast.success("Expense Added Successfully");
+                if (budgetInfo?.amount) {
+                    const limit = Number(budgetInfo.amount);
+                    const newSpend = Number(budgetInfo.totalSpend || 0) + Number(amount);
+                    const perc = (newSpend / limit) * 100;
+                    if (perc >= 100) {
+                        toast.error(`🚨 "${budgetInfo.name}" budget exceeded! (${Math.round(perc)}% used)`);
+                    } else if (perc >= 80) {
+                        toast.warning(`⚠️ "${budgetInfo.name}" is at ${Math.round(perc)}% of its limit!`);
+                    }
+                }
                 setName('');
                 setAmount('');
                 setPaymentMethod('UPI');

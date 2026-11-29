@@ -69,34 +69,35 @@ function CreateIncome({ refreshData }) {
         <DialogHeader>
           <DialogTitle>Add New Income</DialogTitle>
           <DialogDescription>
-            <div className='mt-5'>
-                <Button variant="outline"
-                  className="text-lg"
-                  onClick={() => setOpenEmojiPicker(!openEmojiPicker)}
-                >{emojiIcon}</Button>
-                <div className='absolute z-20'>
-                  {<EmojiPicker open={openEmojiPicker} onEmojiClick={(e) => { setEmojiIcon(e.emoji); setOpenEmojiPicker(false) }} />}
-                </div>
-                <div className='mt-2'>
-                  <h2 className='text-black font-medium my-1'>Income Source Name</h2>
-                  <Input 
-                    placeholder="e.g. Salary, Freelancing"
-                    value={name}
-                    onChange={(e)=>setName(e.target.value)} 
-                  />
-                </div>
-                <div className='mt-2'>
-                  <h2 className='text-black font-medium my-1'>Amount</h2>
-                  <Input 
-                    type="number"
-                    placeholder="e.g. 50000"
-                    value={amount}
-                    onChange={(e)=>setAmount(e.target.value)} 
-                  />
-                </div>
-              </div>
-            </DialogDescription>
-          </DialogHeader>
+            Record a salary, freelance, or other income source.
+          </DialogDescription>
+        </DialogHeader>
+        <div className='mt-2'>
+          <Button variant="outline"
+            className="text-lg"
+            onClick={() => setOpenEmojiPicker(!openEmojiPicker)}
+          >{emojiIcon}</Button>
+          <div className='absolute z-20'>
+            {<EmojiPicker open={openEmojiPicker} onEmojiClick={(e) => { setEmojiIcon(e.emoji); setOpenEmojiPicker(false) }} />}
+          </div>
+          <div className='mt-2'>
+            <h2 className='text-black font-medium my-1 text-sm'>Income Source Name</h2>
+            <Input 
+              placeholder="e.g. Salary, Freelancing"
+              value={name}
+              onChange={(e)=>setName(e.target.value)} 
+            />
+          </div>
+          <div className='mt-2'>
+            <h2 className='text-black font-medium my-1 text-sm'>Amount</h2>
+            <Input 
+              type="number"
+              placeholder="e.g. 50000"
+              value={amount}
+              onChange={(e)=>setAmount(e.target.value)} 
+            />
+          </div>
+        </div>
           <DialogFooter className="sm:justify-start">
             <DialogClose render={<Button 
                   disabled={!(name && amount) || loading}

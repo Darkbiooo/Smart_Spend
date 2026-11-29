@@ -23,6 +23,13 @@ function ExpenseListTable({ expensesList, refreshData }) {
         }
     }
 
+    const formatDate = (dateStr) => {
+        if (!dateStr) return '-';
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) return dateStr;
+        const d = new Date(dateStr);
+        return isNaN(d.getTime()) ? '-' : d.toLocaleDateString('en-IN');
+    }
+
     return (
         <div className='mt-3'>
             <div className='grid grid-cols-5 bg-slate-200 p-2 font-semibold text-sm rounded-t-md'>
@@ -32,11 +39,15 @@ function ExpenseListTable({ expensesList, refreshData }) {
                 <h2 className='font-bold'>Method</h2>
                 <h2 className='font-bold'>Action</h2>
             </div>
-            {expensesList?.map((expense, index) => (
-                <div key={index} className='grid grid-cols-5 bg-slate-50 p-2 border-b items-center text-sm'>
+            {(!expensesList || expensesList.length === 0) ? (
+                <div className='bg-slate-50 p-6 text-center text-sm text-slate-400 border-b rounded-b-md'>
+                    No expenses recorded yet.
+                </div>
+            ) : expensesList.map((expense, index) => (
+                <div key={expense.id || index} className='grid grid-cols-5 bg-slate-50 p-2 border-b items-center text-sm'>
                     <h2 className='truncate font-medium'>{expense.name}</h2>
-                    <h2 className='font-bold text-slate-800'>₹{expense.amount}</h2>
-                    <h2 className='text-slate-500'>{expense.createdAt ? new Date(expense.createdAt).toLocaleDateString() : '-'}</h2>
+                    <h2 className='font-bold text-slate-800'>₹{Number(expense.amount || 0).toLocaleString('en-IN')}</h2>
+                    <h2 className='text-slate-500'>{formatDate(expense.createdAt)}</h2>
                     <h2>
                         <span className='bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-semibold'>
                             {expense.paymentMethod || 'UPI'}

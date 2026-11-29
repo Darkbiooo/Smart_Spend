@@ -8,6 +8,10 @@ import { Budgets, Expenses, Incomes } from '@/utils/schema';
 import BarChartDashboard from './_components/BarChartDashboard';
 import BudgetItem from './budgets/_components/BudgetItem';
 import ExpenseListTable from './expenses/_components/ExpenseListTable';
+import AiExpenseInput from './_components/AiExpenseInput';
+import AiChatAssistant from './_components/AiChatAssistant';
+import BudgetAlerts from './_components/BudgetAlerts';
+import MonthlyAnalyticsChart from './_components/MonthlyAnalyticsChart';
 
 export default function Dashboard() {
   const { user } = useUser()
@@ -75,12 +79,29 @@ export default function Dashboard() {
       <h2 className='font-bold text-3xl'>Hi, {user?.fullName} ✌️</h2>
       <p className='text-gray-500'>Here's what's happening with your money, let's manage it better</p>
       
+      {/* AI NLP Quick Add Input Bar */}
+      <AiExpenseInput 
+        budgetList={budgetList}
+        refreshData={() => {
+          getBudgetList();
+          getIncomeList();
+        }}
+      />
+
+      {/* Budget Limit Warnings & Alerts */}
+      <BudgetAlerts budgetList={budgetList} />
+
       {/* 4 Summary Cards: Budget, Spend, Income, Balance */}
       <CardsInfo budgetList={budgetList} incomeList={incomeList} />
 
       <div className='grid grid-cols-1 md:grid-cols-3 gap-5 mt-6'>
-        <div className='md:col-span-2'>
+        <div className='md:col-span-2 space-y-5'>
           <BarChartDashboard
+            budgetList={budgetList}
+          />
+          <MonthlyAnalyticsChart
+            expenseList={expenseList}
+            incomeList={incomeList}
             budgetList={budgetList}
           />
           <h2 className='font-bold text-lg mt-5 mb-2'>Latest Expenses</h2>
@@ -99,6 +120,13 @@ export default function Dashboard() {
           ))}
         </div>
       </div>
+
+      {/* Floating AI Financial Assistant Chatbot */}
+      <AiChatAssistant 
+        budgetList={budgetList}
+        expenseList={expenseList}
+        incomeList={incomeList}
+      />
     </div>
   );
 }

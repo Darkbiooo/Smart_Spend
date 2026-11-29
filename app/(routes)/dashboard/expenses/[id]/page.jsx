@@ -113,7 +113,7 @@ function ExpensesScreen({ params }) {
                 ) : (
                     <div className='h-[210px] w-full bg-slate-200 rounded-2xl animate-pulse'></div>
                 )}
-                <AddExpense budgetId={resolvedParams.id} refreshData={() => getBudgetInfo()} />
+                <AddExpense budgetId={resolvedParams.id} budgetInfo={budgetInfo} refreshData={() => getBudgetInfo()} />
             </div>
             <div className='mt-4'>
                 <h2 className='text-lg font-bold'>Latest Expenses</h2>

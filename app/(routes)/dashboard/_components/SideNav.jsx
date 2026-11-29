@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect } from 'react'
 import Image from 'next/image'
-import { CircleDollarSign, LayoutGrid, PiggyBank, ReceiptText, ShieldCheck } from 'lucide-react'
+import { BarChart3, CircleDollarSign, LayoutGrid, PiggyBank, ReceiptText, ShieldCheck } from 'lucide-react'
 import { UserButton } from '@clerk/nextjs'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
@@ -34,6 +34,12 @@ function SideNav() {
         },
         {
             id: 5,
+            name: 'Analytics',
+            icon: BarChart3,
+            path: '/dashboard/analytics'
+        },
+        {
+            id: 6,
             name: 'Upgrade',
             icon: ShieldCheck,
             path: '/dashboard/upgrade'
