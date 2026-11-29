@@ -8,11 +8,17 @@ import { UserButton, useUser } from '@clerk/nextjs'
 function Header() {
   const {user,isSignedIn} = useUser();
   return (
-    <div className='p-5 flex justify-between items-center border shadow-sm' >
-      <Image src={'/logo.svg'}
-      alt='logo'
-      width={160}
-      height={100}/>
+    <div className='px-5 py-2.5 flex justify-between items-center border-b bg-white shadow-xs'>
+      <Link href='/' className='flex items-center'>
+        <Image
+          src='/Designer.png'
+          alt='SmartSpend logo'
+          width={280}
+          height={160}
+          priority
+          className='h-20 w-auto object-contain'
+        />
+      </Link>
       {isSignedIn ? 
         <UserButton/> : 
         <Link href="/sign-in">

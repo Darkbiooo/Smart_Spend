@@ -12,7 +12,7 @@ export default function Page() {
       </div>
 
       <div className="w-full flex flex-col items-center justify-center">
-        <SignIn />
+        <SignIn forceRedirectUrl="/dashboard" />
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import { UserButton } from '@clerk/nextjs'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
-function SideNav() {
+function SideNav({ onLinkClick }) {
     const menuList = [
         {
             id: 1,
@@ -50,15 +50,20 @@ function SideNav() {
         console.log(path);
     }, [path])
     return (
-        <div className='h-screen p-5 border shadow-sm'>
-            <Image src={'/logo.svg'}
-                alt='logo'
-                width={160}
-                height={100}
-            />
-            <div className='mt-5'>
+        <div className='h-screen p-5 border-r bg-white shadow-xs flex flex-col'>
+            <Link href='/dashboard' onClick={() => onLinkClick?.()} className='pb-3 border-b border-slate-100 flex items-center'>
+                <Image
+                    src='/Designer.png'
+                    alt='SmartSpend logo'
+                    width={260}
+                    height={150}
+                    priority
+                    className='w-full max-w-[210px] h-auto object-contain'
+                />
+            </Link>
+            <div className='mt-4 flex-1 overflow-y-auto'>
                 {menuList.map((menu, index) => (
-                    <Link href={menu.path} key={menu.id || index}>
+                    <Link href={menu.path} key={menu.id || index} onClick={() => onLinkClick?.()}>
                         <h2 className={`flex gap-2 mb-2 items-center text-gray-500 font-medium p-4 cursor-pointer rounded-md hover:text-primary hover:bg-blue-100 ${path == menu.path && 'bg-blue-100 text-primary'}`}>
                             <menu.icon />
                             {menu.name}
@@ -66,9 +71,9 @@ function SideNav() {
                     </Link>
                 ))}
             </div>
-            <div className='fixed bottom-10 p-5 flex gap-2 items-center'>
+            <div className='pt-4 border-t border-slate-100 px-2 flex gap-2 items-center text-sm font-medium text-gray-600'>
                 <UserButton />
-                Profile
+                <span>Profile</span>
             </div>
         </div>
     )
