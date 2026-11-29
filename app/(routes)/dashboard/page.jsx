@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import CardsInfo from './_components/CardsInfo';
 import { db } from '@/utils/dbConfig';
 import { desc, eq, getTableColumns, sql } from 'drizzle-orm';
-import { Budgets, Expenses } from '@/utils/schema';
+import { Budgets, Expenses, Incomes } from '@/utils/schema';
 import BarChartDashboard from './_components/BarChartDashboard';
 import BudgetItem from './budgets/_components/BudgetItem';
 import ExpenseListTable from './expenses/_components/ExpenseListTable';
@@ -13,9 +13,13 @@ export default function Dashboard() {
   const { user } = useUser()
   const [budgetList, setBudgetList] = useState([])
   const [expenseList, setExpenseList] = useState([])
+  const [incomeList, setIncomeList] = useState([])
 
   useEffect(() => {
-    user && getBudgetList();
+    if (user) {
+      getBudgetList();
+      getIncomeList();
+    }
   }, [user])
 
   const getBudgetList = async () => {
@@ -33,19 +37,35 @@ export default function Dashboard() {
       .orderBy(desc(Budgets.id))
 
     setBudgetList(result);
-    getAllExpenses()
+    getAllExpenses();
+  }
+
+  const getIncomeList = async () => {
+    const userEmail = user?.primaryEmailAddress?.emailAddress
+    if (!userEmail) return
+
+    const result = await db.select()
+      .from(Incomes)
+      .where(eq(Incomes.createdBy, userEmail))
+      .orderBy(desc(Incomes.id))
+
+    setIncomeList(result);
   }
 
   const getAllExpenses = async () => {
+    const userEmail = user?.primaryEmailAddress?.emailAddress
+    if (!userEmail) return
+
     const result = await db.select({
-      id:Expenses.id,
-      name:Expenses.name,
-      amount:Expenses.amount,
-      createdAt:Expenses.createdAt
+      id: Expenses.id,
+      name: Expenses.name,
+      amount: Expenses.amount,
+      createdAt: Expenses.createdAt,
+      paymentMethod: Expenses.paymentMethod,
     }).from(Budgets)
-    .rightJoin(Expenses, eq(Budgets.id, Expenses.budgetId))
-    .where(eq(Budgets.createdBy, user?.primaryEmailAddress?.emailAddress))
-    .orderBy(desc(Expenses.id))
+      .rightJoin(Expenses, eq(Budgets.id, Expenses.budgetId))
+      .where(eq(Budgets.createdBy, userEmail))
+      .orderBy(desc(Expenses.id))
 
     setExpenseList(result)
   }
@@ -53,23 +73,29 @@ export default function Dashboard() {
   return (
     <div className='p-8'>
       <h2 className='font-bold text-3xl'>Hi, {user?.fullName} ✌️</h2>
-      <p className='text-gray-500'>Here's what's happening with your money, lets manage it better</p>
-      <CardsInfo budgetList={budgetList} />
+      <p className='text-gray-500'>Here's what's happening with your money, let's manage it better</p>
+      
+      {/* 4 Summary Cards: Budget, Spend, Income, Balance */}
+      <CardsInfo budgetList={budgetList} incomeList={incomeList} />
+
       <div className='grid grid-cols-1 md:grid-cols-3 gap-5 mt-6'>
         <div className='md:col-span-2'>
           <BarChartDashboard
             budgetList={budgetList}
           />
-          <h2 className='font-bold text-lg mt-3'>Latest Expenses</h2>
+          <h2 className='font-bold text-lg mt-5 mb-2'>Latest Expenses</h2>
           <ExpenseListTable
             expensesList={expenseList}
-            refreshData={()=>getBudgetList()}
+            refreshData={() => {
+              getBudgetList();
+              getIncomeList();
+            }}
           />
         </div>
         <div className='grid gap-5'>
           <h2 className='font-bold text-lg'>Latest Budgets</h2>
           {budgetList.map((budget, index) => (
-            <BudgetItem budget={budget} key={index}/>
+            <BudgetItem budget={budget} key={budget.id || index}/>
           ))}
         </div>
       </div>

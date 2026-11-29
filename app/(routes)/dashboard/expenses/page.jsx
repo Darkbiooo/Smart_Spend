@@ -22,7 +22,8 @@ function ExpensesPage() {
             id: Expenses.id,
             name: Expenses.name,
             amount: Expenses.amount,
-            createdAt: Expenses.createdAt
+            createdAt: Expenses.createdAt,
+            paymentMethod: Expenses.paymentMethod,
         }).from(Budgets)
             .rightJoin(Expenses, eq(Budgets.id, Expenses.budgetId))
             .where(eq(Budgets.createdBy, userEmail))

@@ -25,19 +25,25 @@ function ExpenseListTable({ expensesList, refreshData }) {
 
     return (
         <div className='mt-3'>
-            <div className='grid grid-cols-4 bg-slate-200 p-2 font-semibold'>
+            <div className='grid grid-cols-5 bg-slate-200 p-2 font-semibold text-sm rounded-t-md'>
                 <h2 className='font-bold'>Name</h2>
                 <h2 className='font-bold'>Amount</h2>
                 <h2 className='font-bold'>Date</h2>
+                <h2 className='font-bold'>Method</h2>
                 <h2 className='font-bold'>Action</h2>
             </div>
             {expensesList?.map((expense, index) => (
-                <div key={index} className='grid grid-cols-4 bg-slate-50 p-2 border-b items-center'>
-                    <h2>{expense.name}</h2>
-                    <h2>{expense.amount}</h2>
-                    <h2>{expense.createdAt ? new Date(expense.createdAt).toLocaleDateString() : '-'}</h2>
+                <div key={index} className='grid grid-cols-5 bg-slate-50 p-2 border-b items-center text-sm'>
+                    <h2 className='truncate font-medium'>{expense.name}</h2>
+                    <h2 className='font-bold text-slate-800'>₹{expense.amount}</h2>
+                    <h2 className='text-slate-500'>{expense.createdAt ? new Date(expense.createdAt).toLocaleDateString() : '-'}</h2>
                     <h2>
-                        <Trash className='text-red-600 cursor-pointer w-5 h-5'
+                        <span className='bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-semibold'>
+                            {expense.paymentMethod || 'UPI'}
+                        </span>
+                    </h2>
+                    <h2>
+                        <Trash className='text-red-600 cursor-pointer w-4 h-4 hover:scale-110 transition-transform'
                         onClick={()=>deleteExpense(expense)}
                         />
                     </h2>

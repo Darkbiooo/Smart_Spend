@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect } from 'react'
 import Image from 'next/image'
-import { LayoutGrid, PiggyBank, ReceiptText, ShieldCheck } from 'lucide-react'
+import { CircleDollarSign, LayoutGrid, PiggyBank, ReceiptText, ShieldCheck } from 'lucide-react'
 import { UserButton } from '@clerk/nextjs'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
@@ -28,6 +28,12 @@ function SideNav() {
         },
         {
             id: 4,
+            name: 'Incomes',
+            icon: CircleDollarSign,
+            path: '/dashboard/incomes'
+        },
+        {
+            id: 5,
             name: 'Upgrade',
             icon: ShieldCheck,
             path: '/dashboard/upgrade'
@@ -46,8 +52,8 @@ function SideNav() {
             />
             <div className='mt-5'>
                 {menuList.map((menu, index) => (
-                    <Link href={menu.path}>
-                        <h2 className={`flex gap-2 mb-2 items-center text-gray-500 font-medium p-5 cursor-pointer rounded-md hover:text-primary hover:bg-blue-100 ${path == menu.path && 'bg-blue-100 text-primary'}`}>
+                    <Link href={menu.path} key={menu.id || index}>
+                        <h2 className={`flex gap-2 mb-2 items-center text-gray-500 font-medium p-4 cursor-pointer rounded-md hover:text-primary hover:bg-blue-100 ${path == menu.path && 'bg-blue-100 text-primary'}`}>
                             <menu.icon />
                             {menu.name}
                         </h2>
